@@ -15,17 +15,23 @@ public class Person {
 	private String name,gender;
 	private int salary;
 	
+	
+	
+
+	
 	public Person () {
 		
 	}
 	
 	
-	public Person( String name, String gender, int salary ) {
+	public Person( String name, String gender, int salary) {
 		
-		//.id = id;
+	  
 		this.name = name;
 		this.gender = gender;
 		this.salary = salary;
+		
+		
 		
 	}
 
@@ -79,45 +85,5 @@ public class Person {
 	
 	}
 
-//package com.hbn.learning.entity;
-//
-//
-//
-//
-//
-//import jakarta.persistence.Entity;
-//
-//import jakarta.persistence.Id;
-//import lombok.AllArgsConstructor;
-//import lombok.Data;
-//
-//
-//
-//
-//@Data
-//@Entity(name = "empp")
-//@AllArgsConstructor
-//
-//
-//public class Person { 
-//	
-//	@Id
-//	
-//	
-//	
-//	private int id;
-//	private String name,gender;
-//	private int salary;
-//	
-//	
-//	
-//	
-//	
-//	
-//	
-//	
-//	
-//
-//}
-//
-//
+
+

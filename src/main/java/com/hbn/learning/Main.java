@@ -16,42 +16,14 @@ public class Main {
 	
 
 	public static void main(String[] args) {
-//
-//         Person per = new Person( 2,"Susheel","Male", 60000);
-         
-         
-         
- //        first method
-         
-//       Configuration cfg = new Configuration().configure("hibernate.cfg.xml");
-//        
-//       SessionFactory sessionfactory =   cfg.buildSessionFactory();
-//       Session session = sessionfactory.openSession();
-//       
-//       Transaction transaction = session.beginTransaction();
-//       
-//       session.persist(per);
-//       
-//      
-//	   transaction.commit();
-		
-//		
-         
-         
-         //SECOND METHOD
-         
-//		Session session = new Configuration().configure("hibernate.cfg.xml").buildSessionFactory().openSession();
-//		session.persist(per);
-//		session.beginTransaction().commit();
-//		
-//		//System.out.println(per);
-         
-         
-         
-         //THIRD METHOD COMLEXCITY KAM KARNE KE LIYE
+
+
          
 		
-		Person per1 = new Person("Susheel","male",60000); 
+		Person per = new Person("Jasvant","male",60000); 
+ //       Person per2 = new Person("Jasvant","male",60340,"HCL");
+//		Person per3 = new Person("Amit","male",64500,"HCL");
+//		Person per4 = new Person("Purn","male",67800,"HCL");
 		
        
       
@@ -59,14 +31,20 @@ public class Main {
       
       Transaction transaction = session.beginTransaction();
       
-       session.persist(per1);
+//       session.persist(per1);
+       session.persist(per);
+//       session.persist(per3);
+//          session.persist(per);
      
-	   transaction.commit();
+         transaction.commit();
       
-//       Person person = session.find(Person.class, 3);
-      
-      //System.out.println(per1);
-//		
+//      Person person = session.find(Person.class,35);
+//      System.out.print(person);
+//      
+//      
+//      session.load(per1, 35);
+//      System.out.print(per1);
+		
 	}
 
 }
