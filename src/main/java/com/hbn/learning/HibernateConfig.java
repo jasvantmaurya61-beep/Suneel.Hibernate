@@ -36,7 +36,7 @@ public class HibernateConfig {
 		
 		StandardServiceRegistry ssr = new StandardServiceRegistryBuilder().applySettings(properties).build();
 		
-	   Metadata mata = new MetadataSources(ssr).addAnnotatedClass(com.hbn.learning.entity.Person.class).getMetadataBuilder().build();
+	   Metadata mata = new MetadataSources(ssr).addAnnotatedClasses(com.hbn.learning.entity.Person.class,com.hbn.learning.entity.Address.class).getMetadataBuilder().build();
 			   
 	   
 	   

@@ -5,25 +5,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Transient;
 
 
-
-@NamedQuery(
-		name = "Person.findPersonById",
-		query = "FROM emppp E WHERE E.id>:id"
-		)
-
-@NamedQuery(
-		name = "Person.findByGender",
-		query = " SELECT e FROM emppp e WHERE e.gender = : gender"
-		)
-
-
-
-
-
-@Entity(name = "emppp")
+@Entity
 public class Person { 
 	
 	@Id
@@ -31,6 +17,9 @@ public class Person {
 	private int id;
 	private String name,gender;
 	private int salary;
+	
+	@OneToOne
+	private Address address;
 	
 	public Person () {
 		
@@ -43,7 +32,16 @@ public class Person {
 		this.name = name;
 		this.gender = gender;
 		this.salary = salary;
-		
+	}
+
+
+	public Address getAddress() {
+		return address;
+	}
+
+
+	public void setAddress(Address address) {
+		this.address = address;
 	}
 
 
@@ -55,7 +53,6 @@ public class Person {
 	public void setId(int id) { 	
 		this.id = id;
 	}
-
 
 	public String getName() {
 		return name;
@@ -85,56 +82,26 @@ public class Person {
 	}
 
 
-	//@Override
+	@Override
 	public String toString() {
-	 return "Person [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + "]";
+		return "Person [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + ", address="
+				+ address + "]";
+	}
+
+
+	
+
+
+	
+	
+
+
 	
 	}
 
 
 
 	
-	}
+	
 
-//package com.hbn.learning.entity;
-//
-//
-//
-//
-//
-//import jakarta.persistence.Entity;
-//
-//import jakarta.persistence.Id;
-//import lombok.AllArgsConstructor;
-//import lombok.Data;
-//
-//
-//
-//
-//@Data
-//@Entity(name = "empp")
-//@AllArgsConstructor
-//
-//
-//public class Person { 
-//	
-//	@Id
-//	
-//	
-//	
-//	private int id;
-//	private String name,gender;
-//	private int salary;
-//	
-//	
-//	
-//	
-//	
-//	
-//	
-//	
-//	
-//
-//}
-//
-//
+
