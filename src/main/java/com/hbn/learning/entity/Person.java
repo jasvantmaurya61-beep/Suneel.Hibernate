@@ -1,11 +1,17 @@
 package com.hbn.learning.entity;
 
+
+
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Transient;
 
@@ -19,9 +25,8 @@ public class Person {
 	private String name,gender;
 	private int salary;
 	
-	@OneToOne
-	@JoinColumn(name = "add_id")
-	private Address address;
+     @OneToMany(cascade = CascadeType.ALL)
+	private List<Address> address;
 	
 	public Person () {
 		
@@ -37,12 +42,12 @@ public class Person {
 	}
 
 
-	public Address getAddress() {
+	public List<Address> getAddress() {
 		return address;
 	}
 
 
-	public void setAddress(Address address) {
+	public void setAddress(List<Address> address) {
 		this.address = address;
 	}
 

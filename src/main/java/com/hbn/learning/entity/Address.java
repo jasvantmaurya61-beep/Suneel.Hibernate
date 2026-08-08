@@ -17,8 +17,6 @@ public class Address {
 	private String city,state;
 	private int pinCode;
 	
-	@OneToOne(mappedBy = "address")
-	private Person person;
 	public int getId() {
 		return id;
 	}
@@ -35,18 +33,7 @@ public class Address {
 
 
 
-	public Person getPerson() {
-		return person;
-	}
-
-
-
-
-
-	public void setPerson(Person person) {
-		this.person = person;
-	}
-
+	
 
 
 
