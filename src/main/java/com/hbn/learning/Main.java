@@ -28,8 +28,7 @@ public class Main {
         per1.setName("Amit");
         per1.setGender("male");
         per1.setSalary(12000);
-	
-		per1.setAddress(add1);
+        per1.setAddress(add1);
 		
        
       
@@ -37,15 +36,17 @@ public class Main {
       
       Transaction transaction = session.beginTransaction();
       
-//     session.persist(per1);  
-//     session.persist(add1);
-//     transaction.commit();
+     session.persist(per1);  
+     session.persist(add1);
+     transaction.commit();
      
      Person person = session.find(Person.class, 1);
      System.out.print(person);
      
+     Address address = session.find(Address.class, 1);
+     System.out.print(address.getPerson());
      
-//     System.out.print(person.getAddress());
+
 		
 	}
 
