@@ -40,6 +40,10 @@ public class Main {
         per1.setSalary(12000);
         per1.setAddress(listOfAdd);
 		
+        add1.setPerson(per1);
+        add2.setPerson(per1);
+        add3.setPerson(per1);
+        add4.setPerson(per1);
        
       
       Session session =HibernateConfig.getSessionFactory().openSession();
@@ -47,15 +51,16 @@ public class Main {
       Transaction transaction = session.beginTransaction();
       
      session.persist(per1);  
-//     session.persist(add1);
-//     session.persist(add2);
-//     session.persist(add3);
-//     session.persist(add4);
      transaction.commit();
      
      Person person = session.find(Person.class, 1);
-     System.out.print(person);
+     System.out.println(person);
+     System.out.println(person.getAddress());
      
+    
+	 Address address = session.find(Address.class, 3);
+     System.out.println(address);
+     System.out.println(address.getPerson());
   
      
 

@@ -25,7 +25,7 @@ public class Person {
 	private String name,gender;
 	private int salary;
 	
-     @OneToMany(cascade = CascadeType.ALL)
+     @OneToMany(cascade = CascadeType.ALL , mappedBy = "person")
 	private List<Address> address;
 	
 	public Person () {
@@ -91,8 +91,7 @@ public class Person {
 
 	@Override
 	public String toString() {
-		return "Person [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary + ", address="
-				+ address + "]";
+		return "Person [id=" + id + ", name=" + name + ", gender=" + gender + ", salary=" + salary +"]";
 	}
 
 
