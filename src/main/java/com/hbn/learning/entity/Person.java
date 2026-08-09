@@ -2,6 +2,7 @@ package com.hbn.learning.entity;
 
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -10,10 +11,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.NamedQuery;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Transient;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 
 
 @Entity
@@ -25,8 +24,9 @@ public class Person {
 	private String name,gender;
 	private int salary;
 	
-     @OneToMany(cascade = CascadeType.ALL , mappedBy = "person")
-	private List<Address> address;
+     @ManyToMany(cascade = CascadeType.ALL )
+     @JoinTable(name = "person_address", joinColumns = @JoinColumn(name = "person_id"), inverseJoinColumns = @JoinColumn(name = "address_id") )
+	private List<Address> address = new ArrayList<>();
 	
 	public Person () {
 		

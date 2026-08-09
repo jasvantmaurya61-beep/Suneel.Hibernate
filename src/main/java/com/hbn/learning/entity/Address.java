@@ -1,9 +1,13 @@
 package com.hbn.learning.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 
@@ -18,42 +22,27 @@ public class Address {
 	private String city,state;
 	private int pinCode;
 	
+	
+	@ManyToMany(mappedBy = "address" )
+	private List<Person> person = new ArrayList<>();
+	
+	
+    public Address () {
+		
+	}
+	
+
+	
 	public int getId() {
 		return id;
 	}
-
-
-
 
 
 	public void setId(int id) {
 		this.id = id;
 	}
 
-	
-	@ManyToOne
-	private Person person;
-    public Person getPerson() {
-		return person;
-	}
 
-
-
-
-
-	public void setPerson(Person person) {
-		this.person = person;
-	}
-
-
-
-
-
-	public Address () {
-		
-	}
-	
-	
 	
 
 
@@ -63,6 +52,22 @@ public class Address {
 		this.city = city;
 		this.state = state;
 		this.pinCode = pinCode;
+	}
+
+
+
+
+
+	public List<Person> getPerson() {
+		return person;
+	}
+
+
+
+
+
+	public void setPerson(List<Person> person) {
+		this.person = person;
 	}
 
 
@@ -80,7 +85,6 @@ public class Address {
 	public void setCity(String city) {
 		this.city = city;
 	}
-
 
 
 
@@ -124,7 +128,15 @@ public class Address {
 
 
 
-}
+
+
+	
+		
+	}
+
+
+
+
 
 
 

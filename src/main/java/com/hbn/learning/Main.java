@@ -23,6 +23,9 @@ public class Main {
 	
 
 	public static void main(String[] args) {
+		
+		//ADRESSES
+		
 		Address add1 = new Address("Noida","UP",202314);
 		Address add2 = new Address("Budaun","UP",243638);
 		Address add3 = new Address("GZB","UP",205674);
@@ -34,34 +37,56 @@ public class Main {
 		listOfAdd.add(add3);
 		listOfAdd.add(add4);
 		
-        Person per1 = new Person();
-        per1.setName("Amit");
-        per1.setGender("male");
-        per1.setSalary(12000);
-        per1.setAddress(listOfAdd);
+		//PERSON
 		
-        add1.setPerson(per1);
-        add2.setPerson(per1);
-        add3.setPerson(per1);
-        add4.setPerson(per1);
+        Person per1 = new Person("Jasvant","male", 500000);
+        Person per2 = new Person("Rekha","female", 24000);
+        Person per3 = new Person("Susheel","male", 600000);
+        Person per4 = new Person("Shalu","female", 23000);
+		
+       List<Person> listOfPer = new ArrayList<>();
+       listOfPer.add(per1);
+       listOfPer.add(per2);
+       listOfPer.add(per3);
+       listOfPer.add(per4);
+       
+       //MAPPING
+//       
+       per1.getAddress().add(add1);
+       per1.getAddress().add(add2);
+       
+       per2.getAddress().add(add2);
+       per2.getAddress().add(add3);
+       
+       per3.getAddress().add(add3);
+       per3.getAddress().add(add4);
+       
+       per4.getAddress().add(add1);
+       per4.getAddress().add(add4);
+       
+       
        
       
       Session session =HibernateConfig.getSessionFactory().openSession();
       
       Transaction transaction = session.beginTransaction();
       
-     session.persist(per1);  
+     session.persist(per1); 
+     session.persist(per2); 
+     session.persist(per3); 
+     session.persist(per4); 
+     
      transaction.commit();
      
-     Person person = session.find(Person.class, 1);
-     System.out.println(person);
-     System.out.println(person.getAddress());
-     
-    
-	 Address address = session.find(Address.class, 3);
-     System.out.println(address);
-     System.out.println(address.getPerson());
-  
+//     Person person = session.find(Person.class, 2);
+//     System.out.println(person);
+//     System.out.println(person.getAddress());
+//     
+//    
+//	 Address address = session.find(Address.class, 4);
+//     System.out.println(address);
+//     System.out.println(address.getPerson());
+//  
      
 
 		
